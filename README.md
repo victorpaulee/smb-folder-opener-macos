@@ -2,13 +2,26 @@
 
 [简体中文](#中文) · [English](#english) · [问题反馈 / Report an issue][issue]
 
-把 Windows 发来的 UNC 路径粘贴到 Mac，按回车，用 Finder 打开对应的 NAS 或共享盘文件夹。
+**同事用 Windows 发来的共享盘路径，在 Mac 上粘贴、回车，直接用访达打开。**
 
-Open Windows UNC paths and SMB folders in macOS Finder. Universal build for Apple silicon and Intel, macOS 12+.
+不用手动改斜杠，也不用从共享盘根目录逐层找文件夹。Windows UNC 路径和 Mac 的 `smb://` 链接都能粘贴到同一个输入框。
+
+**Windows share links, straight into Finder.** Paste a UNC path or an `smb://` link and press Return. No manual conversion or clicking through nested folders.
 
 **[下载通用版 DMG](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest/download/SMB-Folder-Opener.dmg)** · [版本与 SHA-256 校验值](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest)
 
 ## 中文
+
+### Windows 和 Mac 混合办公，怎么打开同一个文件夹？
+
+例如，同事发来交付素材的位置。下面两种写法都能用，任选一种粘贴即可。
+
+| 来源 | 同一文件夹的两种路径 |
+| --- | --- |
+| Windows 文件资源管理器 | `\\files.example\Team Files\设计部\交付素材` |
+| macOS 访达 | `smb://files.example/Team%20Files/设计部/交付素材` |
+
+v1.0.0 会把 Windows 路径转换成 SMB 地址交给访达。当前版本还不能把 Mac 地址反向复制成 Windows 路径。
 
 ### 使用场景
 
@@ -31,6 +44,15 @@ Open Windows UNC paths and SMB folders in macOS Finder. Universal build for Appl
 只填服务器名会出现下图提示。请在服务器名后补上共享名，例如 `\\files.example\Team Files`。
 
 ![缺少共享名时的输入提示](docs/screenshots/invalid.png)
+
+### 后续计划 · 让常用的共享盘路径更容易找回
+
+以下功能尚未包含在 v1.0.0 中。
+
+- **常用文件夹** — 固定每天都要打开的团队目录，下次点击即可访问。
+- **路径历史** — 剪贴板被新内容覆盖后，仍能找回之前粘贴打开过的共享盘路径，省去翻聊天记录的时间。计划只在本机保存用户主动打开的路径，并提供清除选项。
+- **逐级返回上层目录** — 从「交付素材」直接跳到「设计部」或「Team Files」，方便查看同一项目的其他文件夹。
+- **双向复制** — 同一个文件夹，发给 Windows 同事时复制 UNC 路径，发给 Mac 同事时复制 SMB 链接。
 
 ### 安装
 
@@ -72,6 +94,17 @@ Paste a Windows network path into SMB Folder Opener and press Return to open the
 
 **[Download the universal DMG](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest/download/SMB-Folder-Opener.dmg)** · [Release notes and SHA-256 checksum](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest)
 
+### One shared folder, two path formats
+
+A colleague sends you a folder location. Paste either version into the same field.
+
+| Copied from | Path to the same folder |
+| --- | --- |
+| Windows File Explorer | `\\files.example\Team Files\Design\Deliverables` |
+| macOS Finder | `smb://files.example/Team%20Files/Design/Deliverables` |
+
+Version 1.0.0 converts Windows paths to SMB URLs and hands them to Finder. Copying a Mac address back as a Windows path is planned.
+
 ### Examples
 
 All addresses below are fictional.
@@ -93,6 +126,15 @@ Paste an existing `smb://` address directly. This example shows macOS in Dark Mo
 If you enter only a server name, the app displays the message below. Add the share name, for example `\\files.example\Team Files`.
 
 ![Missing share name warning](docs/screenshots/invalid.png)
+
+### Planned features for frequent Finder users
+
+These features are not included in v1.0.0.
+
+- **Favorites** — Pin team folders you use every day and reopen them with a click.
+- **Path history** — Find a shared folder again after another copy replaces the path on your clipboard. The plan is to store only paths you choose to open, keep them on your Mac and let you clear them.
+- **Parent folders** — Jump from Deliverables straight to Design or Team Files to browse related folders.
+- **Two-way copying** — Copy the same folder location as a UNC path for Windows colleagues or an SMB link for Mac colleagues.
 
 ### Installation
 
