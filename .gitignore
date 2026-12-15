@@ -1,0 +1,4 @@
+*.dmg
+SHA256.txt
+.DS_Store
+*.app/
