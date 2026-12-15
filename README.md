@@ -21,7 +21,7 @@
 | Windows 文件资源管理器 | `\\files.example\Team Files\设计部\交付素材` |
 | macOS 访达 | `smb://files.example/Team%20Files/设计部/交付素材` |
 
-v1.0.0 会把 Windows 路径转换成 SMB 地址交给访达。当前版本还不能把 Mac 地址反向复制成 Windows 路径。
+复制共享路径后启动轻巧版，核对目标预览，按回车在访达打开。需要转发时，在菜单栏「路径」中选择「复制 Windows 路径」或「复制 SMB 链接」。
 
 ### 使用场景
 
@@ -45,14 +45,13 @@ v1.0.0 会把 Windows 路径转换成 SMB 地址交给访达。当前版本还�
 
 ![缺少共享名时的输入提示](docs/screenshots/invalid.png)
 
-### 后续计划 · 让常用的共享盘路径更容易找回
+### 轻巧版 v1.1.0 · 快速找回目录
 
-以下功能尚未包含在 v1.0.0 中。
-
-- **常用文件夹** — 固定每天都要打开的团队目录，下次点击即可访问。
-- **路径历史** — 剪贴板被新内容覆盖后，仍能找回之前粘贴打开过的共享盘路径，省去翻聊天记录的时间。计划只在本机保存用户主动打开的路径，并提供清除选项。
-- **逐级返回上层目录** — 从「交付素材」直接跳到「设计部」或「Team Files」，方便查看同一项目的其他文件夹。
-- **双向复制** — 同一个文件夹，发给 Windows 同事时复制 UNC 路径，发给 Mac 同事时复制 SMB 链接。
+- **最近访问** — 保留最近 50 个不同的文件夹。剪贴板内容被覆盖后，可以搜索文件夹、服务器或路径。单击预览，双击或按回车打开。
+- **常用 · 按次数** — 同一目录的 Windows 和 SMB 写法会合并计数。系统接受打开请求后计数，最终连接结果以访达为准。
+- **上级目录** — 在预览下方选择任意上层目录，最上层为共享根目录。核对路径后按回车。
+- **复制完整路径** — 单击复制原文。切换格式请使用菜单栏「路径」。
+- **快捷键** — 输入框中按 ↓ 选中首条记录，Esc 关闭窗口。
 
 ### 安装
 
@@ -76,7 +75,7 @@ smb://nas.example/Team%20Files/项目资料
 
 ### 隐私与安全
 
-应用不主动读取剪贴板、不记录历史、不提取密码、不扫描网络、没有统计服务。系统可能保存最近连接和钥匙串记录。只打开可信服务器，连接时系统可能向服务器发起身份验证。不要在公开 Issue 中粘贴真实路径、账号、内网地址或未脱敏截图。
+启动时读取一次剪贴板文本，仅自动填入有效共享路径，不自动连接。应用不持续监听剪贴板，不提取密码，不上传访问记录。路径与次数保存在当前 Mac 用户的应用偏好设置中。选择「路径 → 清空历史记录」可同时清除最近和常用记录。系统可能保存最近连接和钥匙串记录。只打开可信服务器，连接时系统可能向服务器发起身份验证。不要在公开 Issue 中粘贴真实路径、账号、内网地址或未脱敏截图。
 
 ### 从源码构建
 
@@ -103,7 +102,7 @@ A colleague sends you a folder location. Paste either version into the same fiel
 | Windows File Explorer | `\\files.example\Team Files\Design\Deliverables` |
 | macOS Finder | `smb://files.example/Team%20Files/Design/Deliverables` |
 
-Version 1.0.0 converts Windows paths to SMB URLs and hands them to Finder. Copying a Mac address back as a Windows path is planned.
+Copy a share path before launching the app, check the preview and press Return. To share it in another format, use **路径** (Path) → **复制 Windows 路径** (Copy Windows path) or **复制 SMB 链接** (Copy SMB link).
 
 ### Examples
 
@@ -127,14 +126,13 @@ If you enter only a server name, the app displays the message below. Add the sha
 
 ![Missing share name warning](docs/screenshots/invalid.png)
 
-### Planned features for frequent Finder users
+### Quick access in v1.1.0
 
-These features are not included in v1.0.0.
-
-- **Favorites** — Pin team folders you use every day and reopen them with a click.
-- **Path history** — Find a shared folder again after another copy replaces the path on your clipboard. The plan is to store only paths you choose to open, keep them on your Mac and let you clear them.
-- **Parent folders** — Jump from Deliverables straight to Design or Team Files to browse related folders.
-- **Two-way copying** — Copy the same folder location as a UNC path for Windows colleagues or an SMB link for Mac colleagues.
+- **最近访问 (Recent)** keeps the last 50 distinct folders. Search by folder, server or path. Click to preview, then double-click or press Return to open.
+- **常用 · 按次数 (Frequent)** ranks these folders by request count. Equivalent UNC and SMB paths share a count. A request counts when macOS accepts it, even if Finder later fails to connect.
+- **上级目录 (Parent folders)** lets you jump to any ancestor up to the share root. Check the preview and press Return.
+- **复制完整路径 (Copy full path)** copies the input as shown. Use the Path menu for format conversion.
+- **Keyboard** — Press ↓ in the input field to select the first result or Esc to close.
 
 ### Installation
 
@@ -158,7 +156,7 @@ If prompted repeatedly, press **⌘K** in Finder and connect using the same serv
 
 ### Privacy and security
 
-The app does not automatically read the clipboard, keep a path history, retrieve passwords, scan the network or collect analytics. macOS may retain recent connections and Keychain entries. Open only trusted addresses because macOS may attempt to authenticate with the server.
+The app checks clipboard text once at launch and fills in a valid share path without connecting. It does not monitor clipboard changes, extract passwords or upload history. Paths and counts are stored in local user preferences. Choose 路径 → 清空历史记录 (Path → Clear history) to clear both lists. macOS may retain recent connections and Keychain entries. Open only trusted addresses because macOS may attempt to authenticate with the server.
 
 ### Build and verify
 
