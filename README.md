@@ -6,6 +6,28 @@ Open Windows UNC paths and SMB folders in macOS Finder. Universal build for Appl
 
 **[下载通用版 DMG](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest/download/SMB-Folder-Opener.dmg)** · [版本与 SHA-256 校验值](https://github.com/victorpaulee/smb-folder-opener-macos/releases/latest)
 
+## 使用场景
+
+以下截图均使用虚构地址。
+
+### 打开同事发来的 Windows 路径
+
+直接粘贴完整路径，保留反斜杠、空格和中文目录，按回车即可。
+
+![Windows 共享盘中的设计交付素材](docs/screenshots/windows.png)
+
+### 访问家里的 NAS 相册
+
+已有 `smb://` 地址时，直接粘贴即可。下图为 macOS 深色模式。
+
+![深色模式下打开 NAS 旅行相册](docs/screenshots/nas.png)
+
+### 路径不完整时怎么改？
+
+只填服务器名会出现下图提示。请在服务器名后补上共享名，例如 `\\files.example\Team Files`。
+
+![缺少共享名时的输入提示](docs/screenshots/invalid.png)
+
 ## 安装
 
 1. 打开 DMG，把 SMB Folder Opener 拖到 Applications，推出磁盘映像。
